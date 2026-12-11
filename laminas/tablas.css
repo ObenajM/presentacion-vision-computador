@@ -1,0 +1,245 @@
+/* Estilos de las láminas del grupo «tablas». */
+
+/* El hueco de la figura se mide a sí mismo: la tabla y el mapa de calor
+   toman de él su tamaño de letra (unidades cqw / cqh). */
+.ta-hueco {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Recuadro amarillo que se dibuja alrededor de su caja */
+.ta-marco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---------- Sensibilidad por clase ---------- */
+.ta-rc-pila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.6em;
+  max-width: 100%;
+  font-size: clamp(0.8rem, min(1.68cqw, 4.5cqh), 2.2rem);
+}
+.ta-rc-pila .leyenda-g { font-size: 0.95em; }
+.ta-rc-caja { max-width: 100%; }
+.ta-rc {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1em;
+  white-space: nowrap;
+}
+.ta-rc th, .ta-rc td { padding: 0.2em 0.3em; }
+.ta-rc tbody th { padding-right: 1.4em; }
+.ta-rc td { color: var(--grey-a); }
+.ta-rc .ta-rc__inicio { padding-left: 1.5em; }
+
+/* Primer nivel: la arquitectura, con una regla que abarca solo sus columnas */
+.ta-rc thead .ta-rc__clase { padding-bottom: 0.3em; }
+.ta-rc thead .ta-rc__arq { padding: 0 0 0 0.9em; border-bottom: 0; text-align: center; color: var(--white); }
+.ta-rc__grupo { display: block; padding: 0 0.3em 0.18em; border-bottom: 1px solid var(--grey-c); }
+/* Segundo nivel: la condición, con su marca */
+.ta-rc thead .ta-rc__cond { padding: 0.3em 0.75em 0.3em 0.3em; font-size: 0.92em; text-align: right; }
+.ta-rc thead .ta-rc__cond.ta-rc__inicio { padding-left: 1.5em; }
+.ta-rc__rotulo { display: inline-flex; align-items: center; gap: 0.25em; }
+.ta-rc__rotulo .leyenda-g__muestra { width: 1.4em; }
+
+.ta-rc__valor { position: relative; display: inline-block; padding: 0.1em 0.45em; }
+.ta-rc__min .ta-rc__valor { color: var(--white); }
+.ta-rc tbody tr:last-child th, .ta-rc tbody tr:last-child td { border-bottom-color: var(--grey-c); }
+/* En esta tabla el amarillo ya significa «valor más bajo»: el foco va en blanco y ciñe la cifra. */
+.ta-rc td.con-pista:focus-visible { outline: none; }
+.ta-rc td:focus-visible .ta-rc__valor { outline: 2px solid var(--white); outline-offset: 3px; }
+
+/* ---------- Cambio de F1 por clase ---------- */
+.ta-fc-pila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.75em;
+  width: 100%;
+  font-size: clamp(1rem, min(1.7cqw, 4.7cqh), 2.3rem);
+}
+.ta-fc-clave { gap: 0.7em; font-size: 0.95em; align-items: center; }
+.ta-fc-clave__rampa { display: inline-flex; gap: 2px; }
+.ta-fc-clave__paso { position: relative; isolation: isolate; width: 1.5em; height: 0.8em; background: var(--grey-e); }
+
+.ta-fc {
+  display: grid;
+  grid-template-columns: auto repeat(8, minmax(0, 1fr));
+  grid-template-rows: auto repeat(3, min(7.3cqw, 19.5cqh));
+  gap: 0.55em 3px;
+  width: 100%;
+}
+.ta-fc__clase {
+  grid-row: 1;
+  grid-column: calc(var(--c) + 2);
+  align-self: end;
+  padding: 0 0.1em 0.1em;
+  color: var(--grey-a);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.ta-fc__arq {
+  grid-column: 1;
+  grid-row: calc(var(--f) + 2);
+  align-self: center;
+  padding-right: 1.1em;
+  text-align: left;
+  white-space: nowrap;
+}
+.ta-fc__celda {
+  grid-row: calc(var(--f) + 2);
+  grid-column: calc(var(--c) + 2);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: var(--grey-e);   /* punto medio neutro */
+  font-size: 1.22em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* El tono se superpone al gris neutro con opacidad proporcional al cambio */
+.ta-fc__celda::before, .ta-fc-clave__paso::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tono);
+  opacity: var(--t, 0);
+}
+.ta-fc--baja { --tono: var(--baja); }
+.ta-fc--sube { --tono: var(--sube); }
+.ta-fc__celda.con-pista:focus-visible { outline-offset: -2px; outline-color: var(--white); }
+.ta-fc__resalte {
+  grid-row: calc(var(--f) + 2);
+  grid-column: 2 / -1;
+  position: relative;
+  pointer-events: none;
+}
+.ta-fc__resalte .ta-marco { inset: -0.28em; width: calc(100% + 0.56em); height: calc(100% + 0.56em); }
+
+/* Con el hueco estrecho, los nombres de clase se achican para no tocarse. */
+@container (max-width: 900px) {
+  .ta-fc__clase { font-size: 0.86em; }
+}
+
+/* ---------- Aciertos pareados ---------- */
+.ta-pa-pila {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+/* En escritorio se muestra el dibujo ancho; el compacto y su tabla son para pantallas estrechas. */
+.lienzo.ta-pa--compacta, .ta-pa-tabla { display: none; }
+.lienzo .ta-pa__cab { fill: var(--grey-b); font-size: 17px; }
+.lienzo .ta-pa__arq { font-size: 21px; }
+.lienzo .ta-pa__dato { fill: var(--grey-b); font-size: 19px; }
+.lienzo .ta-pa__conteo { font-size: 26px; }
+.lienzo .ta-pa__cambio { font-size: 22px; }
+.ta-pa__regla { stroke: var(--grey-d); stroke-width: 1; }
+.ta-pa__cero { stroke: var(--grey-b); stroke-width: 1.5; }
+.ta-pa__sin { fill: var(--black); stroke: var(--sin-guia); stroke-width: 2; }
+.ta-pa__con { stroke: var(--con-guia); stroke-width: 14; }
+.ta-pa__muestra-con { fill: var(--con-guia); }
+.ta-pa__zona { fill: transparent; }
+/* El foco va en blanco: aquí un rectángulo amarillo es el resalte. */
+.ta-pa__zona.con-pista:focus-visible { outline-color: var(--white); }
+/* En el dibujo compacto el texto más pequeño mide 18 unidades: 12 px o más a 351 px de ancho. */
+.lienzo.ta-pa--compacta .ta-pa__cab, .lienzo.ta-pa--compacta .eje__texto { font-size: 18px; }
+/* El nombre va sobre la rejilla: un borde negro la oculta detrás de las letras. */
+.lienzo.ta-pa--compacta .ta-pa__arq { paint-order: stroke; stroke: var(--black); stroke-width: 6px; stroke-linejoin: round; }
+
+/* ---------- Pantallas estrechas o bajas: la lámina crece y se desplaza ---------- */
+@media (max-width: 900px), (max-height: 540px) {
+  /* La lámina toma el alto de su contenido aunque la pantalla sea más baja que la figura
+     (si se estira a la fila de la escena, el título y la nota quedan encima de la figura). */
+  .l-anexo-recall, .l-anexo-f1clase, .l-anexo-pareados { align-self: start; }
+  .ta-hueco { container-type: normal; height: auto; }
+
+  .ta-rc-pila { font-size: clamp(0.84rem, 1.6vw, 1.3rem); }
+  /* La columna de clases queda fija mientras la tabla se desplaza de lado */
+  .ta-rc .ta-rc__clase, .ta-rc tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--black);
+    white-space: normal;
+    min-width: 6.4em;
+    padding-right: 0.6em;
+  }
+  .ta-rc .ta-rc__inicio, .ta-rc thead .ta-rc__cond.ta-rc__inicio { padding-left: 1em; }
+  .ta-rc thead .ta-rc__arq { padding-left: 0.6em; }
+
+  /* El mapa de calor se traspone: clases en filas, arquitecturas en columnas */
+  .ta-fc-pila { font-size: 1rem; }
+  .ta-fc {
+    grid-template-columns: fit-content(6.6em) repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto repeat(8, 2.9rem);
+    gap: 3px 0.55em;
+    width: min(100%, 34rem);
+  }
+  .ta-fc__clase {
+    grid-column: 1;
+    grid-row: calc(var(--c) + 2);
+    align-self: center;
+    padding: 0 0.5em 0 0;
+    text-align: left;
+  }
+  .ta-fc__arq {
+    grid-row: 1;
+    grid-column: calc(var(--f) + 2);
+    align-self: end;
+    padding: 0 0 0.3em;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.12;
+    font-size: 0.92em;
+  }
+  .ta-fc__celda { grid-row: calc(var(--c) + 2); grid-column: calc(var(--f) + 2); font-size: 1.12em; }
+  .ta-fc__resalte { grid-column: calc(var(--f) + 2); grid-row: 2 / -1; }
+
+  /* Aciertos pareados: dibujo compacto y, debajo, las cifras que no caben a los lados */
+  .ta-pa-pila { height: auto; grid-template-rows: auto; gap: 1.1rem; }
+  .lienzo.ta-pa--ancha { display: none; }
+  .lienzo.ta-pa--compacta { display: block; width: min(100%, 34rem); height: auto; }
+  .ta-pa-tabla { display: table; width: min(100%, 34rem); font-size: 0.95rem; }
+  .ta-pa-tabla th, .ta-pa-tabla td { padding: 0.35em 0.3em; }
+  .ta-pa-tabla thead th { font-size: 0.92em; line-height: 1.15; }
+  .ta-pa-tabla tbody th { white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .ta-rc-pila { font-size: 0.9rem; }
+}
+
+/* ---------- Métricas de prueba ---------- */
+.ta-me-caja { max-width: 100%; }
+.ta-me { font-size: clamp(1rem, min(1.55vw, 2.6vh), 1.55rem); }
+.ta-me th, .ta-me td { padding: 0.42em 0.9em; }
+.ta-me td { color: var(--grey-a); font-variant-numeric: tabular-nums; }
+.ta-me thead th { font-size: 0.85em; }
+.ta-me .ta-me__guia { text-align: left; white-space: nowrap; }
+.ta-me .ta-rc__rotulo .leyenda-g__muestra { width: 1.4em; }
+.ta-me__nombre { white-space: nowrap; }
+.ta-me__elegido { display: block; font-size: 0.82em; font-style: italic; color: var(--grey-b); font-weight: 400; }
+.ta-me td.ta-me__max { color: var(--white); font-weight: 700; }
+.ta-me td.ta-me__f1 { padding-left: 1.4em; }
+.ta-me tr.ta-me__fila--grupo > * { border-top: 1px solid var(--grey-c); }
+.ta-me tr.ta-me__fila--elegida > * { box-shadow: inset 0 2px var(--resalte), inset 0 -2px var(--resalte); }
+.ta-me tr.ta-me__fila--elegida > :first-child { box-shadow: inset 0 2px var(--resalte), inset 0 -2px var(--resalte), inset 2px 0 var(--resalte); }
+.ta-me tr.ta-me__fila--elegida > :last-child { box-shadow: inset 0 2px var(--resalte), inset 0 -2px var(--resalte), inset -2px 0 var(--resalte); }
+.ta-me tr.con-pista:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }

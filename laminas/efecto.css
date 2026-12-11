@@ -1,0 +1,51 @@
+/* Estilos de las láminas del grupo «efecto». */
+
+/* ---------- Piezas comunes a las dos láminas ---------- */
+.ef-caja { width: 100%; height: 100%; min-height: 0; }
+/* Cada lámina trae un lienzo ancho y otro compacto: el compacto solo se ve en pantallas estrechas. */
+.ef-estrecha { display: none; }
+.lienzo .ef-arq { font-size: 20px; }
+.lienzo .ef-f1 { font-size: 20px; }
+.ef-separador { stroke: var(--grey-d); stroke-width: 1; }
+.ef-zona { fill: transparent; }
+/* El contorno de foco va por dentro para que no lo corte la caja que se desplaza. */
+.ef-zona:focus-visible { outline-offset: -2px; }
+.ef-resalte { pointer-events: none; }
+
+/* ---------- Efecto de la guía: el cambio y su intervalo ---------- */
+.lienzo .ef-valor { font-size: 24px; }
+.lienzo .ef-valor--compacto { font-size: 21px; }
+.ef-cero { stroke: var(--grey-a); stroke-width: 1.5; }
+.ef-int__linea, .ef-int__tope { fill: none; stroke-width: 2.5; }
+.ef-int__punto { stroke: var(--black); stroke-width: 2; }
+/* Divergente: rojo si todo el intervalo queda bajo cero, azul si queda sobre cero, neutro si lo incluye. */
+.ef-int--baja .ef-int__linea, .ef-int--baja .ef-int__tope { stroke: var(--baja); }
+.ef-int--baja .ef-int__punto { fill: var(--baja); }
+.ef-int--sube .ef-int__linea, .ef-int--sube .ef-int__tope { stroke: var(--sube); }
+.ef-int--sube .ef-int__punto { fill: var(--sube); }
+.ef-int--neutro .ef-int__linea, .ef-int--neutro .ef-int__tope { stroke: var(--grey-b); }
+.ef-int--neutro .ef-int__punto { fill: var(--white); }
+
+/* ---------- Mejor modelo: puntos sobre una escala de 94 a 98 % ---------- */
+.ef-ref { stroke: var(--grey-c); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.ef-tramo { stroke: var(--grey-b); stroke-width: 2; }
+.lienzo .ef-nota { font-size: 17px; }
+.lienzo .ef-nota__resto { fill: var(--grey-b); }
+
+/* Sin alto fijo, la lámina crece con su figura en vez de quedarse con el alto de la escena. */
+@media (max-width: 900px), (max-height: 540px) {
+  .l-efecto, .l-mejor { align-self: start; }
+}
+
+/* ---------- Pantallas estrechas: se cambia el lienzo ancho por el compacto ---------- */
+@media (max-width: 900px) {
+  .ef-ancha { display: none; }
+  .ef-estrecha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    max-width: 32rem;
+  }
+}

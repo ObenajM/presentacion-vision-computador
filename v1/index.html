@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Presentación del proyecto final de Visión por computador del Grupo 3, con el lenguaje visual de Manim.">
+  <title>Clasificación de células sanguíneas con atención morfológica | Grupo 3</title>
+  <link rel="preload" href="../fuentes/cmu-serif-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#portada" aria-label="Grupo 3, ir a la portada">Grupo 3</a>
+    <nav class="ruta" id="ruta" aria-label="Secciones de la presentación"></nav>
+    <div class="acciones">
+      <button class="accion" id="btn-pantalla" type="button">Pantalla completa</button>
+      <button class="accion accion--corta" id="btn-ayuda" type="button" aria-label="Atajos de teclado y créditos" title="Atajos de teclado y créditos (?)">?</button>
+    </div>
+  </header>
+
+  <main class="escena" id="escena" tabindex="-1"></main>
+
+  <footer class="pie">
+    <button class="paso" id="anterior" type="button">Anterior</button>
+    <div class="avance">
+      <output class="avance__cuenta" id="cuenta" for="deslizador">Paso 1</output>
+      <input class="avance__deslizador" id="deslizador" type="range" aria-label="Ir a un paso">
+    </div>
+    <button class="paso paso--siguiente" id="siguiente" type="button">Siguiente</button>
+  </footer>
+
+  <dialog class="ayuda" id="ayuda" aria-labelledby="ayuda-titulo">
+    <form method="dialog" class="ayuda__caja">
+      <h2 id="ayuda-titulo">Cómo moverse</h2>
+      <dl class="teclas">
+        <div><dt><kbd>→</kbd> <kbd>Espacio</kbd></dt><dd>Paso siguiente</dd></div>
+        <div><dt><kbd>←</kbd></dt><dd>Paso anterior</dd></div>
+        <div><dt><kbd>Inicio</kbd> <kbd>Fin</kbd></dt><dd>Primer y último paso</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Pantalla completa</dd></div>
+      </dl>
+      <p class="ayuda__nota">En pantallas táctiles, desliza hacia los lados. La dirección de la página cambia con cada paso, así que puedes compartir el enlace de una lámina concreta.</p>
+      <h2>Créditos</h2>
+      <p class="ayuda__nota">La paleta de colores y el lenguaje visual vienen de <a href="https://github.com/3b1b/manim" rel="noopener">Manim</a>, la biblioteca de animación de 3Blue1Brown, bajo <a href="../licencias/Manim-MIT.txt">licencia MIT</a>. La tipografía es CMU Serif, bajo <a href="../licencias/CMU-Serif-OFL.txt">SIL Open Font License 1.1</a>. Este sitio es un trabajo de curso y no está afiliado a 3Blue1Brown.</p>
+      <button class="paso paso--siguiente" type="submit">Cerrar</button>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="sin-script">
+      <h1>Clasificación de células sanguíneas con atención morfológica</h1>
+      <p>Grupo 3, Visión por computador, Universidad Nacional de Colombia. Esta presentación necesita JavaScript para mostrarse paso a paso.</p>
+    </div>
+  </noscript>
+
+  <script src="comun/contenido.js"></script>
+  <script src="comun/celula.js"></script>
+  <script src="comun/motor.js"></script>
+  <script src="vista.js"></script>
+</body>
+</html>

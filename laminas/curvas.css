@@ -1,0 +1,143 @@
+/* Estilos de las láminas del grupo «curvas». */
+
+/* ---------- Piezas comunes a las dos láminas ---------- */
+/* La celda mide el hueco de la figura. Dentro, la leyenda y el gráfico forman un bloque
+   que conserva la proporción del lienzo y cabe entero, con la leyenda pegada al gráfico. */
+.cu-celda {
+  /* Alto de la fila de la leyenda más su separación con el gráfico */
+  --cu-cabeza: calc(1.4 * clamp(1rem, min(1.3vw, 2.45vh), 1.22rem) + clamp(0.3rem, 1.2vh, 0.7rem) + 3px);
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.cu-celda > .pila { height: auto; grid-template-rows: auto auto; }
+.cu-caja { width: 100%; }
+.lienzo.cu-lienzo { height: auto; max-height: none; }
+.lienzo.cu-lienzo .eje__texto,
+.lienzo.cu-lienzo .eje__titulo { font-size: 17px; }
+.lienzo.cu-lienzo .cu-eje--fuerte { fill: var(--white); font-size: 19px; }
+
+/* Franja sensible de cada época: al pasar o enfocar, una línea de pelo y los puntos de esa época */
+.cu-zona { fill: transparent; }
+.cu-epoca__guia { stroke: var(--grey-c); stroke-width: 1; }
+.cu-epoca__guia, .cu-epoca__punto { opacity: 0; pointer-events: none; }
+.cu-epoca:hover .cu-epoca__guia, .cu-epoca:hover .cu-epoca__punto,
+.cu-epoca:focus-within .cu-epoca__guia, .cu-epoca:focus-within .cu-epoca__punto { opacity: 1; }
+
+/* ---------- CBAM por época ---------- */
+.cu-cbam {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 3rem);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.cu-celda--cbam > .pila { width: min(100cqw, (100cqh - var(--cu-cabeza)) * 820 / 388); }
+.cu-parada__linea { stroke: var(--grey-b); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.lienzo .cu-parada__texto { font-size: 18px; }
+.lienzo .cu-fin { font-size: 18px; }
+.lienzo .cu-fin__detalle { font-size: 17px; fill: var(--grey-b); }
+.cu-hito { pointer-events: none; }
+.lienzo .cu-hito__valor { font-size: 19px; }
+
+/* Las tres cifras y su diferencia, dispuestas como una resta */
+.cu-cifras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(0.45rem, 1.7vh, 1rem);
+  width: clamp(15.5rem, 23.5vw, 28rem);
+  text-align: left;
+}
+.cu-cifra {
+  display: grid;
+  grid-template-columns: 2.2em auto minmax(0, 1fr);
+  align-items: baseline;
+  font-size: clamp(1.02rem, min(1.4vw, 2.6vh), 1.6rem);
+  line-height: 1.25;
+}
+/* La primera cifra queda aparte: las dos siguientes son las que se restan */
+.cu-cifra:first-child { margin-bottom: clamp(0.2rem, 1.3vh, 0.9rem); }
+.cu-cifra__marca { grid-column: 1; grid-row: 1; align-self: center; display: flex; }
+.cu-cifra__valor {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: clamp(1.4rem, min(2.2vw, 4.2vh), 2.6rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.cu-cifra__epoca { grid-column: 3; grid-row: 1; padding-left: 0.75em; color: var(--grey-b); white-space: nowrap; }
+.cu-cifra__rotulo { grid-column: 2 / -1; grid-row: 2; color: var(--grey-b); text-wrap: balance; }
+.cu-cifra--diferencia {
+  margin-top: clamp(0.1rem, 0.6vh, 0.4rem);
+  padding-top: clamp(0.7rem, 2.4vh, 1.3rem);
+  border-top: 1px solid var(--grey-c);
+  row-gap: 0.45em;
+}
+.cu-cifra__valor--principal {
+  position: relative;
+  justify-self: start;
+  font-size: clamp(1.6rem, min(2.6vw, 5vh), 3.1rem);
+}
+/* Rectángulo que señala lo principal: se descubre de izquierda a derecha */
+.cu-cifra__valor--principal::after {
+  content: "";
+  position: absolute;
+  inset: -0.14em -0.42em -0.1em;
+  border: 2px solid var(--resalte);
+  animation: cu-enmarca 0.7s 1.5s var(--suave) both;
+}
+@keyframes cu-enmarca { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Anexo: cuatro paneles con la misma escala ---------- */
+.cu-celda--anexo { --cu-hueco: clamp(0.5rem, 1vw, 1.25rem); }
+.cu-celda--anexo > .pila { width: min(100cqw, (100cqh - var(--cu-cabeza)) * 4 * 292 / 368 + 3 * var(--cu-hueco)); }
+.cu-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 2rem;
+  width: 100%;
+}
+.cu-cabeza__eje { margin: 0; color: var(--grey-b); font-size: clamp(1rem, min(1.3vw, 2.45vh), 1.22rem); }
+.cu-paneles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cu-hueco);
+  width: 100%;
+}
+.lienzo .cu-panel__titulo { font-size: 20px; }
+.curva.cu-curva--fina { stroke-width: 2; }
+.cu-regla__viga { fill: none; stroke: var(--white); stroke-width: 2.5; }
+.lienzo .cu-regla__texto { font-size: 20px; }
+.lienzo .cu-regla__detalle { font-size: 16.5px; fill: var(--grey-b); }
+
+/* ---------- Pantallas estrechas o bajas ---------- */
+@media (max-width: 900px), (max-height: 540px) {
+  /* El hueco de la figura crece con su contenido. Sin esto se queda en lo que sobra de la
+     pantalla y una figura más alta se encima con el título y con la nota. */
+  .l-cbam, .l-anexo-curvas { grid-template-rows: auto max-content auto; }
+  .cu-celda { container-type: normal; display: block; height: auto; }
+  .cu-celda > .pila { width: 100%; max-width: 56rem; margin-inline: auto; }
+  .cu-cbam { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; }
+  .desliza > .lienzo.cu-lienzo--cbam { min-width: 40rem; }
+  .cu-cifras { width: min(100%, 24rem); justify-self: center; }
+  .cu-cabeza { justify-content: center; }
+  .cu-paneles { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 46rem); row-gap: 1.25rem; }
+}
+@media (max-width: 560px) {
+  .cu-paneles { grid-template-columns: minmax(0, 1fr); width: min(100%, 20rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cu-cifra__valor--principal::after { animation: none; }
+}

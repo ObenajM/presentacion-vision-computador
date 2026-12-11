@@ -1,0 +1,45 @@
+/* Estilos de la lámina «modulo-cbam»: cómo funciona CBAM. */
+
+.mc-caja-svg { width: 100%; height: 100%; min-height: 0; }
+
+/* Texto dentro del diagrama (unidades del viewBox) */
+.lienzo .mc-t { font-size: 17px; }
+.lienzo .mc-t2 { font-size: 16px; fill: var(--grey-b); }
+.lienzo .mc-carril { font-size: 22px; }
+.lienzo .mc-cifra { font-size: 17px; }
+.lienzo .mc-cifra__valor { font-size: 22px; fill: var(--white); }
+.lienzo .mc-cifra__texto { fill: var(--grey-b); }
+
+/* Trazos: finos, como en un diagrama de Manim */
+.mc-linea { fill: none; stroke: var(--grey-b); stroke-width: 1.5; stroke-linejoin: round; }
+.mc-punta { fill: var(--grey-b); }
+.mc-nudo { fill: var(--grey-b); }
+.mc-caja { fill: var(--black); stroke: var(--grey-a); stroke-width: 1.5; }
+.mc-signo { fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; }
+.mc-curva { fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; }
+
+/* Mapas, vectores y la red */
+.mc-capa { fill: var(--black); stroke: var(--grey-a); stroke-width: 1.3; }
+.mc-capa--borde { fill: none; }
+.mc-luz { fill: var(--white); stroke: none; }
+.mc-reja { fill: none; stroke: var(--grey-d); stroke-width: 1; }
+.mc-reja--filtro { stroke: var(--grey-c); }
+.mc-celda { fill: none; stroke: var(--grey-c); stroke-width: 1; }
+.mc-foco { fill: var(--white); fill-opacity: 0.55; stroke: none; }
+.mc-ventana { fill: var(--white); fill-opacity: 0.25; stroke: var(--white); stroke-width: 1.3; }
+.mc-arista { fill: none; stroke: var(--grey-d); stroke-width: 1; }
+.mc-nodo { fill: var(--black); stroke: var(--grey-a); stroke-width: 1.3; }
+.mc-foto-borde { fill: none; stroke: var(--grey-c); stroke-width: 1; }
+
+/* La guía, en el color y con la forma de «con guía» */
+.mc-guia__linea { fill: none; stroke: var(--con-guia); stroke-width: 2; }
+.mc-guia__punta { fill: var(--con-guia); }
+
+/* Zonas sensibles de las pistas */
+.mc-zona { fill: transparent; }
+
+/* Pantallas estrechas o bajas: el diagrama conserva un ancho legible y se desplaza de lado. */
+@media (max-width: 900px), (max-height: 540px) {
+  .mc-caja-svg { height: auto; }
+  .l-modulo-cbam .desliza > .lienzo { min-width: 55rem; }
+}

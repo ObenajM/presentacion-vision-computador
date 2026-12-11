@@ -1,0 +1,107 @@
+/* Estilos de las láminas del grupo «planteo». */
+
+/* ---------- Pregunta: rejilla de arquitectura × guía ---------- */
+.pl-caja { width: 100%; height: 100%; min-height: 0; }
+.pl-lienzo--estrecho { display: none; }
+.lienzo .pl-arq { font-size: 24px; }
+.lienzo .pl-cabeza { font-size: 21px; }
+.lienzo .pl-vacio { fill: var(--grey-b); font-style: italic; }
+.lienzo .pl-par { fill: var(--grey-a); }
+.lienzo .pl-num { font-size: 30px; }
+.lienzo .pl-op { font-size: 26px; fill: var(--grey-b); }
+.lienzo .pl-unidad { font-size: 20px; fill: var(--grey-a); }
+.pl-enlace { stroke: var(--grey-b); stroke-width: 2; }
+.pl-llave { fill: none; stroke: var(--grey-a); stroke-width: 1.5; stroke-linecap: round; }
+.pl-raya { stroke: var(--grey-c); stroke-width: 1; }
+.pl-zona { fill: transparent; }
+.pl-fila:hover .pl-enlace { stroke: var(--white); }
+.pl-lienzo--estrecho .pl-arq { font-size: 19px; }
+.pl-lienzo--estrecho .pl-cabeza { font-size: 18px; }
+.pl-lienzo--estrecho .pl-vacio,
+.pl-lienzo--estrecho .pl-par { font-size: 16px; }
+.pl-lienzo--estrecho .pl-num { font-size: 24px; }
+.pl-lienzo--estrecho .pl-unidad { font-size: 18px; }
+
+@media (max-width: 1000px) {
+  .pl-lienzo--ancho { display: none; }
+  .pl-lienzo--estrecho { display: block; max-width: 30rem; margin: 0 auto; }
+}
+/* Cuando la lámina crece (pantalla estrecha o baja), no se estira al alto de la escena:
+   toma el alto de su contenido y la escena se desplaza. Sin esto la figura se encima
+   con el título y la nota en móviles pequeños. El lienzo conserva su alto natural
+   (con el max-height: 100% de la base se encogería). */
+@media (max-width: 900px), (max-height: 540px) {
+  .l-pregunta, .l-datos { align-self: start; }
+  .pl-caja { height: auto; }
+  .pl-lienzo { max-height: none; }
+}
+
+/* ---------- Datos: ocho clases y la partición ---------- */
+/* --u es el cuerpo de letra de la figura; todo lo que no es foto se mide en --u
+   para que la fila de fotos sea la más grande que cabe en el hueco. */
+.pl-datos {
+  --u: clamp(1rem, min(1.4vw, 2.6vh), 1.7rem);
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-size: var(--u);
+  line-height: 1.25;
+}
+.pl-datos__caja {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 1.9);
+  width: min(100cqw, 110rem, (100cqh - var(--u) * 13.6) * 8.94);
+  text-align: left;
+}
+.pl-clases {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  column-gap: 1.5%;
+  row-gap: calc(var(--u) * 0.36);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pl-clase { display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; }
+.pl-clase__nombre { align-self: end; }
+.pl-clase__foto { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pl-clase__total { font-size: calc(var(--u) * 1.12); line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+
+.pl-barra { position: relative; display: block; height: calc(var(--u) * 0.36); min-width: 0; }
+/* Línea de pelo: el ancho completo es la clase con más imágenes. */
+.pl-barra::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -0.5px; background: var(--grey-d); }
+.pl-barra__trazo { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.pl-barra__valor { stroke: var(--grey-b); stroke-width: 10; }
+.pl-clase:hover .pl-barra__valor, .pl-tramo:hover .pl-barra__valor { stroke: var(--white); }
+
+.pl-particion { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 0.4); }
+.pl-particion__barra, .pl-particion__rotulos { display: flex; gap: 2px; }
+.pl-particion__rotulos { list-style: none; margin: 0; padding: 0; }
+.pl-particion__total { margin: 0; font-size: calc(var(--u) * 1.12); line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+.pl-tramo { height: min(var(--u) * 0.9, 1.4rem); }
+.pl-tramo::before { display: none; }
+.pl-rotulo { min-width: 0; white-space: nowrap; }
+.pl-rotulo__nombre, .pl-rotulo__cifras { display: block; }
+.pl-rotulo__n { font-size: calc(var(--u) * 1.12); font-variant-numeric: lining-nums tabular-nums; }
+.pl-rotulo__pct { margin-left: 0.45em; color: var(--grey-a); font-size: calc(var(--u) * 1.12); font-variant-numeric: lining-nums tabular-nums; }
+
+/* La lámina crece y se desplaza: las fotos pasan a una rejilla de 4 × 2. */
+@media (max-width: 900px), (max-height: 540px) {
+  .pl-datos { container-type: normal; height: auto; }
+  .pl-datos__caja { width: 100%; }
+}
+@media (max-width: 900px) {
+  .pl-datos { --u: clamp(0.85rem, 2.4vw, 1.2rem); }
+  .pl-datos__caja { max-width: 40rem; }
+  .pl-clases { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); column-gap: 2.6%; }
+  .pl-clase:nth-child(n + 5) .pl-clase__nombre { padding-top: calc(var(--u) * 1.1); }
+  /* Los tramos de validación y prueba son estrechos: los rótulos pasan a una lista. */
+  .pl-particion__rotulos { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.15rem 1.1rem; max-width: 24rem; }
+  .pl-rotulo, .pl-rotulo__cifras { display: contents; }
+  .pl-rotulo__n, .pl-rotulo__pct { text-align: right; margin-left: 0; }
+}

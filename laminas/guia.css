@@ -1,0 +1,186 @@
+/* Estilos de las láminas del grupo «guia». */
+
+/* Muestra de color de una región */
+.gu-muestra { display: inline-block; flex: none; width: 0.68em; height: 0.68em; background: var(--c); }
+.gu-muestra--celula { --c: var(--reg-celula); }
+.gu-muestra--nucleo { --c: var(--reg-nucleo); }
+.gu-muestra--citoplasma { --c: var(--reg-citoplasma); }
+.gu-muestra--contorno { --c: var(--reg-contorno); }
+
+/* ---------- La guía es una pérdida auxiliar ---------- */
+/* El título cabe en una línea en escritorio: deja más alto para la figura. */
+.l-guia-perdida .afirmacion { max-width: 60ch; }
+/* De arriba abajo: las pseudo-máscaras, la fórmula y a qué atención se aplica.
+   Las fotos ocupan el alto que dejan libre la fórmula y la tabla, hasta un tope;
+   si sobra alto, el conjunto queda centrado. */
+.gu-perdida {
+  --gu-rotulo: clamp(1rem, min(1.5vw, 2.8vh), 1.45rem);
+  --gu-pie: clamp(1rem, min(1.3vw, 2.45vh), 1.25rem);
+  --gu-entre: clamp(0.6rem, 1.8vw, 1.75rem);
+  --gu-foto-tope: 17.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.4vh, 1.7rem);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.gu-mascaras {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  width: 100%;
+  min-height: 0;
+  /* foto + rótulo + pie */
+  max-height: calc(var(--gu-foto-tope) + 1.25 * var(--gu-rotulo) + 1.3 * var(--gu-pie) + 0.7rem);
+}
+/* El hueco mide el espacio; cada foto es el cuadrado más grande que cabe cinco veces. */
+.gu-hueco { flex: 1 1 0; container-type: size; display: grid; place-items: center; width: 100%; min-height: 0; }
+.gu-paneles {
+  --gu-foto: min((100cqw - 4 * var(--gu-entre)) / 5, 100cqh - 1.25 * var(--gu-rotulo) - 0.35rem, var(--gu-foto-tope));
+  display: flex;
+  justify-content: center;
+  gap: var(--gu-entre);
+}
+/* El panel mide lo que la foto o, si la foto queda pequeña, lo que el rótulo más largo: así no se enciman. */
+.gu-panel {
+  display: grid;
+  grid-template-columns: max(var(--gu-foto), 8.3 * var(--gu-rotulo));
+  justify-items: center;
+  align-content: start;
+  gap: 0.3rem;
+  margin: 0;
+}
+.gu-panel .foto { width: var(--gu-foto); height: auto; aspect-ratio: 1; }
+.gu-panel__pie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  font-size: var(--gu-rotulo);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.gu-pie { flex: none; color: var(--grey-b); font-style: italic; font-size: var(--gu-pie); line-height: 1.3; }
+
+.gu-formula {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.3em 0.36em;
+  margin: 0;
+  padding: 0.24em 0.6em;
+  font-size: clamp(1.45rem, min(2.55vw, 4.6vh), 2.5rem);
+  line-height: 1.2;
+  font-variant-numeric: lining-nums;
+}
+.gu-formula__grupo { display: inline-flex; align-items: baseline; gap: 0.36em; white-space: nowrap; }
+.gu-formula__op { color: var(--grey-b); }
+/* El término de la guía, dentro del recuadro amarillo */
+.gu-formula__guia { position: relative; display: inline-flex; align-items: baseline; gap: 0.3em; margin: 0 0.5em 0 0.42em; }
+.gu-recuadro {
+  position: absolute;
+  left: -0.46em;
+  top: -0.14em;
+  width: calc(100% + 0.92em);
+  height: calc(100% + 0.3em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gu-mapeo { flex: none; font-size: var(--gu-rotulo); line-height: 1.25; }
+.gu-tabla { border-collapse: collapse; text-align: left; font-variant-numeric: lining-nums; }
+.gu-tabla__titulo { caption-side: top; padding-bottom: 0.25em; color: var(--grey-b); text-align: left; }
+.gu-tabla th, .gu-tabla td { padding: 0.16em 0; font-weight: 500; vertical-align: baseline; }
+.gu-tabla .gu-arq { padding-right: 1.5em; white-space: nowrap; }
+.gu-que { color: var(--grey-a); white-space: nowrap; }
+.gu-tabla .gu-flecha { padding: 0 0.9em; }
+.gu-flecha__dibujo { display: block; width: 2.2em; height: 0.66em; overflow: visible; }
+.gu-flecha__dibujo path { fill: none; stroke: var(--grey-c); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.gu-reg { white-space: nowrap; }
+.gu-region { display: inline-flex; align-items: center; gap: 0.36em; white-space: nowrap; }
+/* Corchete que abarca las filas con cabezas */
+.gu-tabla .gu-libre { position: relative; padding-left: 1.9em; vertical-align: middle; color: var(--grey-b); font-style: italic; }
+.gu-libre::before {
+  content: "";
+  position: absolute;
+  left: 0.8em;
+  top: 0.42em;
+  bottom: 0.42em;
+  width: 0.45em;
+  border: 1px solid var(--grey-c);
+  border-left: 0;
+}
+.gu-libre__texto { display: block; width: 9.4em; }
+.gu-libre-suelta { display: none; margin: 0.5em 0 0; color: var(--grey-b); font-style: italic; }
+.gu-fila.con-pista:hover .gu-que { color: var(--white); }
+
+/* ---------- Cobertura de las pseudo-máscaras ---------- */
+/* Dos disposiciones de la misma tabla-gráfico: la ancha (escritorio) y la apilada (pantallas estrechas). */
+.gu-cobertura { width: 100%; height: 100%; min-height: 0; }
+.gu-caja { width: 100%; height: 100%; min-height: 0; }
+.gu-caja--apilada { display: none; }
+.lienzo .gu-nombre--total, .lienzo .gu-columna { font-size: 19px; }
+.lienzo .gu-valor { font-size: 19px; }
+.lienzo .gu-valor--total { font-size: 22px; }
+.gu-origen { stroke: var(--grey-d); stroke-width: 1; }
+.gu-separador { stroke: var(--grey-d); stroke-width: 1; }
+.gu-barra { fill: none; stroke-width: 12; }
+.gu-barra--dentro { stroke-width: 8; }
+.gu-cero { stroke-width: 2.5; }
+.gu-trazo--celula { stroke: var(--reg-celula); }
+.gu-trazo--nucleo { stroke: var(--reg-nucleo); }
+.gu-trazo--citoplasma { stroke: var(--reg-citoplasma); }
+.gu-trazo--contorno { stroke: var(--reg-contorno); }
+.gu-muestra-svg { stroke-width: 2; }
+.gu-relleno--celula { fill: var(--reg-celula); }
+.gu-relleno--nucleo { fill: var(--reg-nucleo); }
+.gu-relleno--citoplasma { fill: var(--reg-citoplasma); }
+.gu-zona { fill: transparent; }
+
+/* Sin ancho para el corchete, la nota de la cabeza libre pasa a una línea bajo la tabla. */
+@media (max-width: 1000px) {
+  .gu-tabla .gu-libre { display: none; }
+  .gu-libre-suelta { display: block; text-align: left; }
+}
+
+/* ---------- Pantallas estrechas o bajas: la lámina crece ---------- */
+@media (max-width: 900px), (max-height: 540px) {
+  /* La fila de la figura toma el alto de su contenido: sin esto se encoge y la figura se encima con el título. */
+  .l-guia-perdida .cuerpo, .l-guia-cobertura .cuerpo { min-height: auto; }
+  .gu-perdida { height: auto; min-height: auto; gap: 1.4rem; }
+  .gu-mascaras { flex: none; min-height: auto; max-height: none; }
+  .gu-hueco { flex: none; container-type: normal; min-height: auto; }
+  .gu-paneles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 56rem); }
+  .gu-panel { grid-template-columns: minmax(0, 1fr); }
+  .gu-panel .foto { width: 100%; }
+  .gu-cobertura, .gu-caja { height: auto; min-height: auto; }
+}
+@media (max-width: 900px) {
+  /* La tabla pasa a bloques: la arquitectura y, debajo, el mapa y su región */
+  .gu-tabla, .gu-tabla tbody, .gu-tabla tr, .gu-tabla caption, .gu-tabla th { display: block; }
+  .gu-tabla td { display: inline; }
+  .gu-tabla td.gu-que { display: block; }
+  .gu-tabla tr { padding: 0.35em 0; }
+  .gu-tabla__titulo { padding-bottom: 0.1em; }
+  .gu-tabla .gu-arq { padding-right: 0; }
+  .gu-que, .gu-reg { white-space: normal; }
+  .gu-tabla .gu-flecha { padding: 0 0.5em 0 0; }
+  .gu-flecha__dibujo { display: inline-block; vertical-align: 0.12em; width: 1.5em; }
+  /* La tabla-gráfico pasa a la disposición apilada, que cabe sin desplazarse de lado */
+  .gu-caja--ancha { display: none; }
+  .gu-caja--apilada { display: block; max-width: 30rem; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .gu-paneles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* Tres fotos arriba y dos centradas debajo */
+  .gu-panel { grid-column: span 2; }
+  .gu-panel:nth-child(4) { grid-column: 2 / span 2; }
+  .gu-panel__pie { white-space: normal; align-items: baseline; text-align: left; }
+}

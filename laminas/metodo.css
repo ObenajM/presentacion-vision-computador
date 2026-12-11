@@ -1,0 +1,206 @@
+/* Estilos de las láminas del grupo «metodo». */
+
+/* ================= Los cuatro modelos ================= */
+/* La lista manda; el esquema del camino común acompaña a la derecha. */
+.me-modelos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3.6vw, 4.5rem);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  text-align: left;
+}
+
+/* ---------- Lista de modelos: cada viñeta es un botón ---------- */
+.me-lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  justify-self: end;
+  width: 100%;
+  max-width: 50rem;
+}
+.me-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: clamp(0.8rem, 1.6vw, 1.8rem);
+  padding: clamp(0.45rem, 1.55vh, 1.15rem) 0;
+  border-top: 1px solid var(--grey-d);
+  cursor: pointer;
+}
+.me-fila:first-child { border-top: 0; }
+.me-modelo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.2rem 0.6em;
+  padding: 0;
+  border: 0;
+  color: var(--white);
+  font-size: clamp(1.3rem, min(2vw, 3.7vh), 2.1rem);
+  line-height: 1.2;
+  text-align: left;
+}
+.me-modelo__vineta {
+  width: 0.34em;
+  height: 0.34em;
+  margin-top: 0.47em;
+  border-radius: 50%;
+  background: var(--grey-b);
+}
+.me-modelo__nombre { grid-column: 2; }
+.me-modelo__detalle {
+  grid-column: 2;
+  color: var(--grey-b);
+  font-size: clamp(1.02rem, min(1.42vw, 2.65vh), 1.45rem);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.me-param {
+  display: grid;
+  justify-items: end;
+  gap: 0.2rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.me-param__valor { font-size: clamp(1.3rem, min(2vw, 3.7vh), 2.1rem); line-height: 1.2; }
+.me-param__unidad {
+  color: var(--grey-b);
+  font-size: clamp(1rem, min(1.3vw, 2.45vh), 1.3rem);
+  line-height: 1.38;
+}
+
+/* Elegido con un clic: subrayado azul, como el resto de selectores. */
+.me-fila:hover .me-modelo__nombre,
+.me-modelo[aria-pressed="true"] .me-modelo__nombre {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--grey-c);
+}
+.me-modelo[aria-pressed="true"] .me-modelo__nombre { text-decoration-color: var(--blue-c); }
+.me-modelo[aria-pressed="true"] .me-modelo__vineta { background: var(--blue-c); }
+/* Con un modelo a la vista, los demás ceden. */
+.me-lista[data-elegido] .me-fila:not([data-activa]) .me-modelo__nombre,
+.me-lista[data-elegido] .me-fila:not([data-activa]) .me-param__valor { color: var(--grey-b); }
+.me-lista[data-elegido] .me-fila:not([data-activa]) .me-modelo__detalle,
+.me-lista[data-elegido] .me-fila:not([data-activa]) .me-param__unidad { color: var(--grey-c); }
+.me-lista[data-elegido] .me-fila:not([data-activa]) .me-modelo__vineta { background: var(--grey-c); }
+.me-fila[data-activa] .me-modelo__detalle { color: var(--grey-a); }
+
+/* ---------- Esquema del camino común ---------- */
+.me-esquema {
+  justify-self: start;
+  width: 100%;
+  height: 100%;
+  max-height: 42rem;
+  min-height: 0;
+  margin: 0;
+}
+.me-es-caja { width: 100%; height: 100%; min-height: 0; }
+.lienzo .me-t { font-size: 19px; }
+.lienzo .me-t2 { font-size: 17px; fill: var(--grey-b); }
+.lienzo .me-t--modulo { font-size: 20px; }
+.lienzo .me-mapa--activo { fill: var(--white); }
+.me-caja { fill: var(--black); stroke: var(--grey-a); stroke-width: 1.5; }
+.me-flecha { stroke: var(--grey-b); stroke-width: 1.5; }
+.me-punta { fill: var(--grey-b); }
+.me-llave { fill: none; stroke: var(--grey-b); stroke-width: 1.5; }
+.me-hueco { fill: var(--black); }
+.me-hueco--vacio { stroke-dasharray: 7 5; }
+.me-rama {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: traza 0.6s var(--suave) forwards;
+}
+.me-rama-punta { fill: var(--white); animation: aparece 0.2s 0.5s var(--suave) both; }
+.me-toma { fill: var(--white); }
+.me-cambia { animation: aparece 0.25s var(--suave) both; }
+.me-zona { fill: transparent; }
+
+/* ================= Protocolo ================= */
+.me-protocolo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3.4vw, 4.2rem);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+/* La leyenda y el gráfico forman un solo bloque centrado: el gráfico toma el ancho
+   de la columna o el que le deja el alto, lo que sea menor. */
+.me-pr-grafico { container-type: size; grid-template-rows: auto auto; align-content: center; }
+.me-pr-caja { display: grid; justify-items: center; width: 100%; }
+.me-pr-caja > .lienzo {
+  width: min(100%, calc((100cqh - 2.3rem) * var(--me-razon, 1.96)));
+  height: auto;
+  max-height: none;
+}
+/* En columnas angostas la leyenda ocupa dos líneas. */
+@media (max-width: 1080px) {
+  .me-pr-caja > .lienzo { width: min(100%, calc((100cqh - 4.2rem) * var(--me-razon, 1.96))); }
+}
+.lienzo .me-arq { font-size: 19px; }
+.lienzo .me-epocas { font-size: 23px; }
+.me-barra--sin { fill: var(--black); stroke: var(--sin-guia); stroke-width: 2; }
+.me-barra--con { fill: var(--con-guia); }
+.me-barra--con-l { stroke: var(--con-guia); stroke-width: 14; }
+.me-config:hover .me-barra--sin { stroke: var(--white); }
+
+/* Ajustes comunes: lista de definiciones con separadores de pelo */
+.me-ajustes {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  justify-self: start;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0;
+  font-size: clamp(1.02rem, min(1.45vw, 2.7vh), 1.55rem);
+  line-height: 1.26;
+  text-align: left;
+}
+.me-ajuste {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  column-gap: 1.1em;
+  padding: 0.36em 0;
+  border-top: 1px solid var(--grey-d);
+}
+.me-ajuste:first-child { border-top: 0; }
+.me-ajustes dt { color: var(--grey-b); }
+.me-ajustes dd { margin: 0; text-wrap: pretty; }
+
+/* ================= Pantallas estrechas o bajas ================= */
+@media (max-width: 900px), (max-height: 540px) {
+  /* El cuerpo debe crecer con su contenido: con `min-height: 0` la fila se queda
+     con el alto que sobra y la figura se monta sobre el título y la nota. */
+  .l-modelos .cuerpo, .l-protocolo .cuerpo { min-height: auto; }
+  .me-modelos, .me-protocolo { grid-template-columns: minmax(0, 1fr); height: auto; gap: 1.6rem; }
+  .me-lista { justify-self: center; }
+  .me-esquema { justify-self: center; width: min(100%, 30rem); height: auto; max-height: none; }
+  .me-es-caja { height: auto; }
+  /* 464 unidades de ancho: con 20,5rem el texto más pequeño (17) queda en 12 px. */
+  .me-es-caja > .lienzo { min-width: 20.5rem; }
+  .me-pr-grafico { container-type: normal; }
+  /* 660 unidades de ancho: con 33rem el texto más pequeño (16) queda en 12,8 px. */
+  .me-pr-caja > .lienzo { width: 100%; min-width: 33rem; }
+  /* Versión compacta, 440 unidades: con 21rem queda en 12,2 px. */
+  .me-pr-caja--compacta > .lienzo { min-width: 21rem; max-width: 30rem; }
+  .me-ajustes { justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-cambia, .me-rama-punta { animation: none; }
+  .me-rama { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
