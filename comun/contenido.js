@@ -244,8 +244,14 @@ window.PRESENTACION = {
 
     {
       id: 'resultados', nombre: 'Resultados', enAgenda: true,
-      resumen: 'La atención, las métricas, el mejor modelo y los errores',
+      resumen: 'Las curvas de validación, las métricas y los errores',
       laminas: [
+        {
+          tipo: 'conclusion-curvas', corto: 'Curvas de validación',
+          titulo: 'Curvas de validación',
+          grafica: 'img/curvas-validacion.svg',
+          nota: 'Self-Attention y Cross-Attention superaron el 90 % de F1 macro desde la tercera época, mientras que la CNN base necesitó 14 épocas. Self-Attention sin guía alcanzó el mayor F1 de validación (97,37 %). La guía no mejoró sistemáticamente el desempeño.'
+        },
         {
           tipo: 'metricas',
           titulo: 'Self-Attention sin guía obtuvo el valor más alto en las cuatro métricas de prueba',
@@ -283,7 +289,7 @@ window.PRESENTACION = {
     {
       id: 'conclusiones', nombre: 'Conclusiones', enAgenda: true,
       unidad: ['conclusión', 'conclusiones'],
-      resumen: 'El mejor modelo, la clase difícil, la guía y las curvas de validación',
+      resumen: 'El mejor modelo, la clase difícil y la guía',
       laminas: [
         {
           tipo: 'conclusion', corto: 'El mejor modelo',
@@ -322,12 +328,6 @@ window.PRESENTACION = {
             { valor: '96,26 % → 94,35 %', nota: 'F1 macro de CBAM' }
           ],
           matiz: 'La máscara señala dónde mirar; el modelo todavía tiene que aprender qué detalles de esa región distinguen a una clase de otra. Además, la disponibilidad de pseudo-máscaras válidas varió entre clases, por lo que la guía fue desigual durante el entrenamiento.'
-        },
-        {
-          tipo: 'conclusion-curvas', corto: 'Curvas de validación',
-          titulo: 'Curvas de validación',
-          grafica: 'img/curvas-validacion.svg',
-          nota: 'Self-Attention y Cross-Attention superaron el 90 % de F1 macro desde la tercera época, mientras que la CNN base necesitó 14 épocas. Self-Attention sin guía alcanzó el mayor F1 de validación (97,37 %). La guía no mejoró sistemáticamente el desempeño.'
         }
       ]
     }
