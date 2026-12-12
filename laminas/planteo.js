@@ -166,26 +166,43 @@
 
   V.registrar('problematica', function (paso) {
     var l = paso.lamina;
-    var fotos = [
-      ['img/conclusion-monocito.jpg', 'Monocito', 'Núcleo amplio y curvo'],
-      ['img/conclusion-granulocito.jpg', 'Granulocito inmaduro', 'Rasgos intermedios'],
-      ['img/conclusion-neutrofilo.jpg', 'Neutrófilo', 'Gránulos y núcleo segmentado']
-    ];
     return V.lamina(paso, h('div', { class: 'problema-layout' },
       h('p', { class: 'problema-texto', text: l.problema }),
-      h('div', { class: 'problema-flujo', 'aria-label': 'Ejemplo de células cuya confusión puede alterar el recuento' }, fotos.map(function (f, i) {
-        var bloques = [
-          h('article', { class: 'problema-paso' },
-            h('h3', { class: 'problema-paso__titulo', text: f[1] }),
-            h('div', { class: 'problema-paso__media' },
-              h('img', { src: f[0], alt: f[1] })),
-            h('p', { class: 'problema-paso__nota', text: f[2] }))
-        ];
-        if (i < fotos.length - 1) bloques.push(h('div', { class: 'problema-flecha', 'aria-hidden': 'true', text: '→' }));
-        return bloques;
-      }).flat()),
+      h('section', { class: 'problema-proceso', 'aria-label': 'Del frotis a la revisión digital en laboratorio' },
+        h('h3', { class: 'problema-proceso__titulo', text: 'Del frotis a la revisión digital en laboratorio' }),
+        h('div', { class: 'problema-proceso__flujo' },
+          h('article', { class: 'proceso-tarjeta proceso-tarjeta--frotis' },
+            h('h4', { class: 'proceso-tarjeta__titulo', text: 'Frotis de sangre' }),
+            h('div', { class: 'proceso-tarjeta__media proceso-tarjeta__media--frotis', 'aria-hidden': 'true' },
+              h('span', { class: 'lamina-base' }),
+              h('span', { class: 'lamina-muestra' }),
+              h('span', { class: 'lamina-extremo' })),
+            h('p', { class: 'proceso-tarjeta__texto', text: 'Se extiende la muestra en un portaobjetos.' })),
+          h('div', { class: 'proceso-flecha', 'aria-hidden': 'true', text: '→' }),
+          h('article', { class: 'proceso-tarjeta proceso-tarjeta--captura' },
+            h('h4', { class: 'proceso-tarjeta__titulo', text: 'Captura digital' }),
+            h('div', { class: 'proceso-tarjeta__media proceso-tarjeta__media--captura' },
+              h('img', { src: 'img/clase-neutrofilo.jpg', alt: 'Imagen microscópica de neutrófilo' }),
+              h('img', { src: 'img/clase-eosinofilo.jpg', alt: 'Imagen microscópica de eosinófilo' })),
+            h('p', { class: 'proceso-tarjeta__texto', text: 'El analizador toma muchas fotos individuales.' })),
+          h('div', { class: 'proceso-flecha', 'aria-hidden': 'true', text: '→' }),
+          h('article', { class: 'proceso-tarjeta proceso-tarjeta--clasificacion' },
+            h('h4', { class: 'proceso-tarjeta__titulo', text: 'Clasificación' }),
+            h('div', { class: 'proceso-tarjeta__media proceso-tarjeta__media--texto' },
+              h('span', { class: 'proceso-lista__item proceso-lista__item--a', text: 'Neutrófilo' }),
+              h('span', { class: 'proceso-lista__item proceso-lista__item--b', text: 'Eosinófilo' })),
+            h('p', { class: 'proceso-tarjeta__texto', text: 'El software sugiere un tipo celular por foto.' })),
+          h('div', { class: 'proceso-flecha', 'aria-hidden': 'true', text: '→' }),
+          h('article', { class: 'proceso-tarjeta proceso-tarjeta--revision' },
+            h('h4', { class: 'proceso-tarjeta__titulo', text: 'Revisión y recuento' }),
+            h('div', { class: 'proceso-tarjeta__media proceso-tarjeta__media--revision', 'aria-hidden': 'true' },
+              h('span', { class: 'revision-linea revision-linea--1' }),
+              h('span', { class: 'revision-linea revision-linea--2' }),
+              h('span', { class: 'revision-linea revision-linea--3' })),
+            h('p', { class: 'proceso-tarjeta__texto', text: 'El personal de hematología verifica y cuenta por tipo.' })))),
       h('div', { class: 'problema-aporte' }, h('strong', { text: 'Aporte' }), h('p', { text: l.aporte }))));
   });
+
 
   V.registrar('pregunta', function (paso) {
     var tx = paso.lamina.textos;
