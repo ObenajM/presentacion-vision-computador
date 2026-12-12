@@ -123,22 +123,6 @@ window.PRESENTACION = {
           ]
         }
       ]
-    },
-    {
-      id: 'anexos', nombre: 'Anexos', enAgenda: true,
-      resumen: 'Recall por clase, comparación pareada, atención por región y galerías de errores',
-      laminas: [
-        { tipo: 'titulo', ante: 'Métricas por clase', titulo: 'Recall por clase y configuración' },
-        { tipo: 'titulo', ante: 'Comparación pareada', titulo: 'Cambios al entrenar con guía morfológica' },
-        { tipo: 'titulo', ante: 'Guía morfológica', titulo: 'Atención dentro de las regiones celulares' },
-        { tipo: 'titulo', ante: 'Errores de clasificación', titulo: 'CNN convencional · sin guía' },
-        { tipo: 'titulo', ante: 'Errores de clasificación', titulo: 'CBAM · sin guía' },
-        { tipo: 'titulo', ante: 'Errores de clasificación', titulo: 'Self-Attention · sin guía' },
-        { tipo: 'titulo', ante: 'Errores de clasificación', titulo: 'Cross-Attention · sin guía' },
-        { tipo: 'titulo', ante: 'Errores de clasificación', titulo: 'CBAM · con guía' },
-        { tipo: 'titulo', ante: 'Errores de clasificación', titulo: 'Self-Attention · con guía' },
-        { tipo: 'titulo', ante: 'Errores de clasificación', titulo: 'Cross-Attention · con guía' }
-      ]
     }
   ]
 };

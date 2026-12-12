@@ -164,6 +164,21 @@
     return svg;
   }
 
+  V.registrar('problematica', function (paso) {
+    var l = paso.lamina;
+    var fotos = [
+      ['img/conclusion-monocito.jpg', 'Monocito'],
+      ['img/conclusion-granulocito.jpg', 'Granulocito inmaduro'],
+      ['img/conclusion-neutrofilo.jpg', 'Neutrófilo']
+    ];
+    return V.lamina(paso, h('div', { class: 'problema-layout' },
+      h('p', { class: 'problema-texto', text: l.problema }),
+      h('div', { class: 'problema-fotos' }, fotos.map(function (f) {
+        return h('figure', null, h('img', { src: f[0], alt: f[1] }), h('figcaption', { text: f[1] }));
+      })),
+      h('div', { class: 'problema-aporte' }, h('strong', { text: 'Aporte' }), h('p', { text: l.aporte }))));
+  });
+
   V.registrar('pregunta', function (paso) {
     var tx = paso.lamina.textos;
     var filas = filasDelDiseno();

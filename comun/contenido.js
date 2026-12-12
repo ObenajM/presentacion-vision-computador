@@ -24,7 +24,7 @@ window.PRESENTACION = {
   pieFigura: 'Las cuatro regiones que la guía morfológica enseña a mirar.',
 
   /* Rutas de la versión anterior que cambiaron de nombre. */
-  alias: { evaluacion: 'resultados' },
+  alias: { evaluacion: 'resultados', pregunta: 'problematica' },
 
   /* Hechos de las arquitecturas, tomados del cuaderno. */
   hechos: {
@@ -53,18 +53,13 @@ window.PRESENTACION = {
     { id: 'agenda', nombre: 'Agenda', enRuta: false, laminas: [{ tipo: 'agenda', titulo: 'Agenda' }] },
 
     {
-      id: 'pregunta', nombre: 'Pregunta', enAgenda: true,
-      resumen: '¿Enseñar dónde mirar mejora la clasificación?',
+      id: 'problematica', nombre: 'Problemática', enAgenda: true,
+      resumen: 'Similitud morfológica y recuento celular fiable',
       laminas: [{
-        tipo: 'pregunta',
-        titulo: '¿Mejora la clasificación si se le enseña al modelo dónde mirar?',
-        bajada: 'Siete configuraciones entrenadas desde cero: una CNN base y tres mecanismos de atención, cada uno sin guía y con guía morfológica.',
-        nota: 'Cada par comparte datos, inicialización, optimizador y regla de parada, y solo uno de los dos recibe la guía. El número de épocas no se fijó: lo decidió la parada temprana.',
-        textos: {
-          sin: 'Sin guía', con: 'Con guía',
-          sinAtencion: 'No tiene atención que guiar',
-          par: 'Un par: la misma arquitectura sin guía y con guía'
-        }
+        tipo: 'problematica',
+        titulo: 'Problemática',
+        problema: 'Algunas células comparten rasgos y se distinguen por la forma del núcleo y el tamaño y color de sus gránulos. Confundirlas altera el recuento. Un recuento fiable puede orientar la evaluación de infecciones, incluidas las parasitarias, alergias y trastornos de la sangre.',
+        aporte: 'Clasifica ocho tipos celulares en imágenes del Blood Cells Image Dataset (Kaggle) y evalúa qué confusiones podrían afectar el recuento.'
       }]
     },
 
@@ -288,7 +283,7 @@ window.PRESENTACION = {
     {
       id: 'conclusiones', nombre: 'Conclusiones', enAgenda: true,
       unidad: ['conclusión', 'conclusiones'],
-      resumen: 'El mejor modelo, la clase difícil y el efecto de la guía',
+      resumen: 'El mejor modelo, la clase difícil, la guía y las curvas de validación',
       laminas: [
         {
           tipo: 'conclusion', corto: 'El mejor modelo',
@@ -327,41 +322,12 @@ window.PRESENTACION = {
             { valor: '96,26 % → 94,35 %', nota: 'F1 macro de CBAM' }
           ],
           matiz: 'La máscara señala dónde mirar; el modelo todavía tiene que aprender qué detalles de esa región distinguen a una clase de otra. Además, la disponibilidad de pseudo-máscaras válidas varió entre clases, por lo que la guía fue desigual durante el entrenamiento.'
-        }
-      ]
-    },
-
-    {
-      id: 'anexos', nombre: 'Anexos', enAgenda: true,
-      resumen: 'Sensibilidad por clase, cambios por clase, aciertos pareados y curvas',
-      laminas: [
-        {
-          tipo: 'anexo-recall',
-          titulo: 'El granulocito inmaduro tiene la sensibilidad más baja en seis de los siete modelos',
-          bajada: 'Sensibilidad (recall) por clase en prueba, en %.',
-          textos: { clase: 'Clase', sin: 'Sin guía', con: 'Con guía', masBaja: 'Valor más bajo de cada modelo' }
         },
         {
-          tipo: 'anexo-f1clase',
-          titulo: 'Con guía, el F1 de CBAM baja en siete de las ocho clases',
-          bajada: 'Cambio de F1 por clase al añadir la guía, en puntos porcentuales.',
-          textos: { baja: 'Baja', sube: 'Sube' }
-        },
-        {
-          tipo: 'anexo-pareados',
-          titulo: 'Con guía, CBAM pierde 72 aciertos y gana 34',
-          bajada: 'Imágenes de prueba según qué modelo del par acierta.',
-          nota: 'En Self-Attention son 40 y 25; en Cross-Attention, 23 y 28.',
-          textos: {
-            columnas: ['Ambos aciertan', 'Solo acierta sin guía', 'Solo acierta con guía', 'Ambos fallan', 'Cambio de exactitud (pp)']
-          }
-        },
-        {
-          tipo: 'anexo-curvas',
-          titulo: 'Las curvas de validación oscilan más que el efecto que se quiere medir',
-          bajada: 'F1 macro de validación por época, por arquitectura.',
-          nota: 'Desde la época 6, el F1 de validación cambia en promedio 1,19 pp de una época a la siguiente. Los efectos de la guía en Self-Attention y Cross-Attention son de −0,47 y +0,21 pp.',
-          textos: { ejeX: 'Época', ejeY: 'F1 macro de validación (%)', mejor: 'Mejor época' }
+          tipo: 'conclusion-curvas', corto: 'Curvas de validación',
+          titulo: 'Curvas de validación',
+          grafica: 'img/curvas-validacion.png',
+          nota: 'Self-Attention y Cross-Attention superaron el 90 % de F1 macro desde la tercera época, mientras que la CNN base necesitó 14 épocas. Self-Attention sin guía alcanzó el mayor F1 de validación (97,37 %). La guía no mejoró sistemáticamente el desempeño.'
         }
       ]
     }
