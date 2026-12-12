@@ -75,31 +75,6 @@ window.PRESENTACION = {
     },
 
     {
-      id: 'guia', nombre: 'Guía morfológica', enAgenda: true,
-      resumen: 'Pseudo-máscaras y una pérdida auxiliar que orienta la atención',
-      laminas: [
-        {
-          tipo: 'guia-perdida',
-          titulo: 'La guía es una pérdida auxiliar: no añade parámetros',
-          bajada: 'Premia la atención que cae dentro de una región de la célula, comparada con la que le daría una atención uniforme.',
-          nota: 'La pseudo-máscara solo se usa al entrenar. En prueba basta la imagen.',
-          textos: {
-            formula: ['Pérdida total', 'entropía cruzada', '0,1', 'pérdida de guía'],
-            pieMascaras: 'Pseudo-máscaras de una misma imagen de entrenamiento (eosinófilo).',
-            panelImagen: 'Imagen',
-            queSeGuia: 'Qué atención se supervisa',
-            mapeo: [
-              { arq: 'CBAM', que: 'El mapa espacial de 45 × 45', region: 'célula completa' },
-              { arq: 'Self-Attention', que: 'Las cabezas 1, 2 y 3, a 45 × 45', region: 'núcleo, citoplasma y contorno' },
-              { arq: 'Cross-Attention', que: 'Las cabezas 1, 2 y 3, a 90 × 90', region: 'núcleo, citoplasma y contorno' }
-            ],
-            libre: 'La cuarta cabeza queda libre.'
-          }
-        }
-      ]
-    },
-
-    {
       id: 'arquitecturas', nombre: 'Arquitecturas', enAgenda: true,
       resumen: 'CNN base, CBAM, Self-Attention y Cross-Attention multiescala',
       laminas: [{
@@ -220,6 +195,31 @@ window.PRESENTACION = {
     },
 
     {
+      id: 'guia', nombre: 'Guía morfológica', enAgenda: true,
+      resumen: 'Pseudo-máscaras y una pérdida auxiliar que orienta la atención',
+      laminas: [
+        {
+          tipo: 'guia-perdida',
+          titulo: 'La guía es una pérdida auxiliar: no añade parámetros',
+          bajada: 'Premia la atención que cae dentro de una región de la célula, comparada con la que le daría una atención uniforme.',
+          nota: 'La pseudo-máscara solo se usa al entrenar. En prueba basta la imagen.',
+          textos: {
+            formula: ['Pérdida total', 'entropía cruzada', '0,1', 'pérdida de guía'],
+            pieMascaras: 'Pseudo-máscaras de una misma imagen de entrenamiento (eosinófilo).',
+            panelImagen: 'Imagen',
+            queSeGuia: 'Qué atención se supervisa',
+            mapeo: [
+              { arq: 'CBAM', que: 'El mapa espacial de 45 × 45', region: 'célula completa' },
+              { arq: 'Self-Attention', que: 'Las cabezas 1, 2 y 3, a 45 × 45', region: 'núcleo, citoplasma y contorno' },
+              { arq: 'Cross-Attention', que: 'Las cabezas 1, 2 y 3, a 90 × 90', region: 'núcleo, citoplasma y contorno' }
+            ],
+            libre: 'La cuarta cabeza queda libre.'
+          }
+        }
+      ]
+    },
+
+    {
       id: 'protocolo', nombre: 'Protocolo', enAgenda: true,
       resumen: 'Una semilla, parada temprana y las mismas imágenes de prueba',
       laminas: [{
@@ -326,7 +326,7 @@ window.PRESENTACION = {
         {
           tipo: 'conclusion-curvas', corto: 'Curvas de validación',
           titulo: 'Curvas de validación',
-          grafica: 'img/curvas-validacion.png',
+          grafica: 'img/curvas-validacion.svg',
           nota: 'Self-Attention y Cross-Attention superaron el 90 % de F1 macro desde la tercera época, mientras que la CNN base necesitó 14 épocas. Self-Attention sin guía alcanzó el mayor F1 de validación (97,37 %). La guía no mejoró sistemáticamente el desempeño.'
         }
       ]
