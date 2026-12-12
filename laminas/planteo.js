@@ -167,15 +167,23 @@
   V.registrar('problematica', function (paso) {
     var l = paso.lamina;
     var fotos = [
-      ['img/conclusion-monocito.jpg', 'Monocito'],
-      ['img/conclusion-granulocito.jpg', 'Granulocito inmaduro'],
-      ['img/conclusion-neutrofilo.jpg', 'Neutrófilo']
+      ['img/conclusion-monocito.jpg', 'Monocito', 'Núcleo amplio y curvo'],
+      ['img/conclusion-granulocito.jpg', 'Granulocito inmaduro', 'Rasgos intermedios'],
+      ['img/conclusion-neutrofilo.jpg', 'Neutrófilo', 'Gránulos y núcleo segmentado']
     ];
     return V.lamina(paso, h('div', { class: 'problema-layout' },
       h('p', { class: 'problema-texto', text: l.problema }),
-      h('div', { class: 'problema-fotos' }, fotos.map(function (f) {
-        return h('figure', null, h('img', { src: f[0], alt: f[1] }), h('figcaption', { text: f[1] }));
-      })),
+      h('div', { class: 'problema-flujo', 'aria-label': 'Ejemplo de células cuya confusión puede alterar el recuento' }, fotos.map(function (f, i) {
+        var bloques = [
+          h('article', { class: 'problema-paso' },
+            h('h3', { class: 'problema-paso__titulo', text: f[1] }),
+            h('div', { class: 'problema-paso__media' },
+              h('img', { src: f[0], alt: f[1] })),
+            h('p', { class: 'problema-paso__nota', text: f[2] }))
+        ];
+        if (i < fotos.length - 1) bloques.push(h('div', { class: 'problema-flecha', 'aria-hidden': 'true', text: '→' }));
+        return bloques;
+      }).flat()),
       h('div', { class: 'problema-aporte' }, h('strong', { text: 'Aporte' }), h('p', { text: l.aporte }))));
   });
 
